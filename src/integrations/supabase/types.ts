@@ -14,7 +14,114 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          email: string | null
+          google_maps_key: string | null
+          id: string
+          selected_vehicle_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          google_maps_key?: string | null
+          id: string
+          selected_vehicle_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          google_maps_key?: string | null
+          id?: string
+          selected_vehicle_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      trips: {
+        Row: {
+          co2_saved_kg: number | null
+          cost_savings: number | null
+          created_at: string
+          destination: string | null
+          distance_km: number | null
+          duration_min: number | null
+          energy_kwh: number | null
+          id: string
+          origin: string | null
+          stops: Json | null
+          user_id: string
+        }
+        Insert: {
+          co2_saved_kg?: number | null
+          cost_savings?: number | null
+          created_at?: string
+          destination?: string | null
+          distance_km?: number | null
+          duration_min?: number | null
+          energy_kwh?: number | null
+          id?: string
+          origin?: string | null
+          stops?: Json | null
+          user_id: string
+        }
+        Update: {
+          co2_saved_kg?: number | null
+          cost_savings?: number | null
+          created_at?: string
+          destination?: string | null
+          distance_km?: number | null
+          duration_min?: number | null
+          energy_kwh?: number | null
+          id?: string
+          origin?: string | null
+          stops?: Json | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_vehicles: {
+        Row: {
+          battery_kwh: number
+          charging_speed_kw: number
+          created_at: string
+          efficiency_wh_per_km: number
+          id: string
+          image_url: string | null
+          name: string
+          range_km: number
+          user_id: string
+        }
+        Insert: {
+          battery_kwh: number
+          charging_speed_kw: number
+          created_at?: string
+          efficiency_wh_per_km: number
+          id?: string
+          image_url?: string | null
+          name: string
+          range_km: number
+          user_id: string
+        }
+        Update: {
+          battery_kwh?: number
+          charging_speed_kw?: number
+          created_at?: string
+          efficiency_wh_per_km?: number
+          id?: string
+          image_url?: string | null
+          name?: string
+          range_km?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
